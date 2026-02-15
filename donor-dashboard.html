@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - Food Rescue Network</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .dashboard-container {
+            padding-top: 2rem;
+            padding-bottom: 4rem;
+        }
+
+        .welcome-guide {
+            background-color: var(--color-bg-white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--color-primary);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: var(--color-text-light);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background-color: var(--color-bg-light);
+            color: var(--color-primary);
+        }
+
+        .sidebar-link i {
+            width: 24px;
+            margin-right: 0.75rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .bg-green {
+            background: #e8f5e9;
+            color: var(--color-primary);
+        }
+
+        .bg-orange {
+            background: #fbe9e7;
+            color: var(--color-secondary);
+        }
+
+        .bg-blue {
+            background: #e3f2fd;
+            color: #2196F3;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            height: 400px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background: #e8f5e9;
+            color: var(--color-primary);
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-heart"></i>
+                FRN
+            </a>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="text-align: right; display: none; @media(min-width: 768px){display: block;}">
+                    <div style="font-weight: 600;">Fresh Bistro</div>
+                    <div style="font-size: 0.85rem; color: var(--color-text-light);">Donor Partner</div>
+                </div>
+                <div
+                    style="width: 40px; height: 40px; background: var(--color-primary); border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                    FB</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container dashboard-container">
+            <div class="welcome-guide">
+                <div>
+                    <h2>Welcome back, Fresh Bistro!</h2>
+                    <p>You've rescued <strong>1,250 meals</strong> this month. Keep up the great work!</p>
+                </div>
+                <a href="donate.html" class="btn btn-primary"><i class="fas fa-plus" style="margin-right: 0.5rem;"></i>
+                    New Donation</a>
+            </div>
+
+            <div class="dashboard-grid">
+                <aside class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li>
+                            <a href="#" class="sidebar-link active">
+                                <i class="fas fa-th-large"></i> Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-link">
+                                <i class="fas fa-history"></i> Donation History
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-link">
+                                <i class="fas fa-chart-bar"></i> Impact Reports
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-link">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                        </li>
+                        <li style="margin-top: 1rem; border-top: 1px solid #eee; padding-top: 1rem;">
+                            <a href="index.html" class="sidebar-link" style="color: var(--color-secondary-dark);">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </aside>
+
+                <div class="dashboard-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div>
+                                <div style="font-size: 2rem; font-weight: 700;">1,250</div>
+                                <div style="color: var(--color-text-light); font-size: 0.9rem;">Meals Donated</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-orange">
+                                <i class="fas fa-weight-hanging"></i>
+                            </div>
+                            <div>
+                                <div style="font-size: 2rem; font-weight: 700;">680kg</div>
+                                <div style="color: var(--color-text-light); font-size: 0.9rem;">Food Rescued</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div>
+                                <div style="font-size: 2rem; font-weight: 700;">1.2t</div>
+                                <div style="color: var(--color-text-light); font-size: 0.9rem;">CO2 Saved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3>Donation Trends</h3>
+                            <select class="form-select" style="width: auto;">
+                                <option>Last 6 Months</option>
+                                <option>Last Year</option>
+                            </select>
+                        </div>
+                        <canvas id="donationChart"></canvas>
+                    </div>
+
+                    <div class="table-container">
+                        <h3>Recent Donations</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Weight</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#DON-8821</td>
+                                    <td>Oct 24, 2026</td>
+                                    <td>Pastries, Broad</td>
+                                    <td>12kg</td>
+                                    <td><span class="status-badge status-completed">Collected</span></td>
+                                    <td><button class="btn btn-outline"
+                                            style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#DON-8822</td>
+                                    <td>Oct 25, 2026</td>
+                                    <td>Cooked Rice, Curry</td>
+                                    <td>25kg</td>
+                                    <td><span class="status-badge status-pending">Pending Pickup</span></td>
+                                    <td><button class="btn btn-outline"
+                                            style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#DON-8823</td>
+                                    <td>Oct 26, 2026</td>
+                                    <td>Raw Vegetables</td>
+                                    <td>15kg</td>
+                                    <td><span class="status-badge status-completed">Collected</span></td>
+                                    <td><button class="btn btn-outline"
+                                            style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Donation Chart
+        const ctx = document.getElementById('donationChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+                datasets: [{
+                    label: 'Meals Donated',
+                    data: [150, 230, 180, 320, 290, 410],
+                    backgroundColor: '#2E7D32',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [5, 5] }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

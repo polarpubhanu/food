@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer - Food Rescue Network</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-heart"></i>
+                Food Rescue Network
+            </a>
+            <button class="mobile-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="how-it-works.html" class="nav-link">How It Works</a>
+                <a href="impact.html" class="nav-link">Impact</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="donate.html" class="btn btn-primary">Donate Food</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero"
+            style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80'); padding: var(--spacing-lg) 0;">
+            <div class="container">
+                <h1>Join the Movement</h1>
+                <p>Become a Food Rescue Hero today.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-2">
+                    <div>
+                        <h2>Why Volunteer?</h2>
+                        <p>We rely on volunteers to be the bridge between surplus and hunger. Whether you have a vehicle
+                            for pickups or just a few hours to help coordinate, you can make a huge difference.</p>
+
+                        <div style="margin-top: 2rem;">
+                            <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                                <div class="icon-box"><i class="fas fa-car"></i></div>
+                                <div>
+                                    <h3>Food Rescue Driver</h3>
+                                    <p>Pick up food from donors and deliver to NGOs using your vehicle.</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                                <div class="icon-box"><i class="fas fa-phone"></i></div>
+                                <div>
+                                    <h3>Coordinator</h3>
+                                    <p>Help manage logistics and connect donors with drivers.</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="icon-box"><i class="fas fa-calendar-alt"></i></div>
+                                <div>
+                                    <h3>Event Assistant</h3>
+                                    <p>Help us raise awareness at community events.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="card">
+                            <h2 style="margin-bottom: 1.5rem;">Volunteer Registration</h2>
+                            <form>
+                                <div class="grid grid-2" style="gap: 1rem; margin-bottom: 1rem;">
+                                    <div>
+                                        <label class="form-label" for="first-name">First Name</label>
+                                        <input type="text" id="first-name" class="form-input" required>
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="last-name">Last Name</label>
+                                        <input type="text" id="last-name" class="form-input" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="email">Email</label>
+                                    <input type="email" id="email" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Preferred Role</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select Role</option>
+                                        <option value="driver">Food Rescue Driver</option>
+                                        <option value="coordinator">Coordinator</option>
+                                        <option value="event">Event Assistant</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Availability</label>
+                                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                        <label><input type="checkbox"> Weekdays</label>
+                                        <label><input type="checkbox"> Weekends</label>
+                                        <label><input type="checkbox"> Mornings</label>
+                                        <label><input type="checkbox"> Evenings</label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-secondary" style="width: 100%;">Sign Up</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Food Rescue Network</h4>
+                    <p>Connecting surplus food with communities in need.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="impact.html">Impact</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <ul class="footer-links">
+                        <li><a href="donate.html">Donate Food</a></li>
+                        <li><a href="volunteer.html">Volunteer</a></li>
+                        <li><a href="ngo-request.html">Partner as NGO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Food Rescue Network. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

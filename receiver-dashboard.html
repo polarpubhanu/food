@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receiver Dashboard - Food Rescue Network</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .dashboard-container {
+            padding-top: 2rem;
+            padding-bottom: 4rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+            border: 1px solid #eee;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .food-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            background-color: #f5f5f5;
+        }
+
+        .food-body {
+            padding: 1.5rem;
+        }
+
+        .food-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--color-text-light);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .food-tag {
+            background: #e8f5e9;
+            color: var(--color-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .timer-badge {
+            background: #fff3e0;
+            color: #ef6c00;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .donor-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .filter-bar {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-heart"></i>
+                FRN
+            </a>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active">Available Food</a>
+                <a href="#" class="nav-link">My Claims</a>
+                <a href="#" class="nav-link">Profile</a>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="index.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Logout</a>
+                <div
+                    style="width: 40px; height: 40px; background: var(--color-accent); border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                    RJ</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container dashboard-container">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Food Near You</h1>
+                    <p>Showing small-batch donations near <strong>Downtown</strong></p>
+                </div>
+                <button class="btn btn-primary"><i class="fas fa-search-location" style="margin-right: 0.5rem;"></i>
+                    Change Location</button>
+            </div>
+
+            <div class="filter-bar">
+                <div style="font-weight: 600; margin-right: auto;">Filter by:</div>
+                <select class="form-select" style="width: 150px;">
+                    <option>All Types</option>
+                    <option>Ready to Eat</option>
+                    <option>Groceries</option>
+                    <option>Baked Goods</option>
+                </select>
+                <select class="form-select" style="width: 150px;">
+                    <option>Walking Distance</option>
+                    <option>
+                        < 2km</option>
+                    <option>
+                        < 5km</option>
+                </select>
+            </div>
+
+            <div class="food-grid">
+                <!-- Card 1 -->
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1595854341472-1c918d08104e?auto=format&fit=crop&q=80"
+                        class="food-img" alt="Sandwiches">
+                    <div class="food-body">
+                        <div class="food-meta">
+                            <span class="food-tag">Ready to Eat</span>
+                            <div class="timer-badge"><i class="far fa-clock"></i> Expires in 4h</div>
+                        </div>
+                        <h3>5 x Veggie Wraps</h3>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Leftover from office lunch. Individually
+                            wrapped.</p>
+                        <div style="font-weight: 700; color: var(--color-primary); margin-bottom: 1rem;">Serves 5 people
+                        </div>
+
+                        <div class="donor-info">
+                            <i class="fas fa-building" style="color: #999;"></i>
+                            <div style="flex: 1; font-size: 0.9rem;">
+                                <strong>Tech Corp</strong><br>
+                                <span style="color: var(--color-text-light);">0.5 km away</span>
+                            </div>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1rem;">Claim</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1608155669891-d38a83d0cf3b?auto=format&fit=crop&q=80"
+                        class="food-img" alt="Groceries">
+                    <div class="food-body">
+                        <div class="food-meta">
+                            <span class="food-tag" style="background: #e3f2fd; color: #1976D2;">Groceries</span>
+                            <div class="timer-badge"><i class="far fa-clock"></i> Expires in 48h</div>
+                        </div>
+                        <h3>Bag of Mixed Vegetables</h3>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Carrots, potatoes, and onions. Unused.</p>
+                        <div style="font-weight: 700; color: var(--color-primary); margin-bottom: 1rem;">~5 kg</div>
+
+                        <div class="donor-info">
+                            <i class="fas fa-home" style="color: #999;"></i>
+                            <div style="flex: 1; font-size: 0.9rem;">
+                                <strong>Sarah's Kitchen</strong><br>
+                                <span style="color: var(--color-text-light);">1.1 km away</span>
+                            </div>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1rem;">Claim</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80"
+                        class="food-img" alt="Bread">
+                    <div class="food-body">
+                        <div class="food-meta">
+                            <span class="food-tag" style="background: #fff3e0; color: #ef6c00;">Bakery</span>
+                            <div class="timer-badge"><i class="far fa-clock"></i> Expires in 24h</div>
+                        </div>
+                        <h3>Artisan Breads</h3>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Unsliced loaves. Great for
+                            toast/sandwiches.</p>
+                        <div style="font-weight: 700; color: var(--color-primary); margin-bottom: 1rem;">4 Loaves</div>
+
+                        <div class="donor-info">
+                            <i class="fas fa-store" style="color: #999;"></i>
+                            <div style="flex: 1; font-size: 0.9rem;">
+                                <strong>City Bakery</strong><br>
+                                <span style="color: var(--color-text-light);">0.8 km away</span>
+                            </div>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1rem;">Claim</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Analytics Section for Receiver -->
+            <div style="margin-top: 4rem;">
+                <h2>Your Savings & history</h2>
+                <div class="grid grid-2" style="margin-top: 1.5rem; gap: 1.5rem;">
+                    <!-- Savings Chart -->
+                    <div
+                        style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.2rem;">Household Budget Saved</h3>
+                        <div style="height: 300px;">
+                            <canvas id="receiverImpactChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Food Type Chart -->
+                    <div
+                        style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.2rem;">Food Categories Claimed</h3>
+                        <div style="height: 300px; display: flex; justify-content: center;">
+                            <canvas id="receiverFoodTypeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Add simple claim interaction
+        const claimButtons = document.querySelectorAll('.food-card .btn-primary');
+        claimButtons.forEach(btn => {
+            btn.addEventListener('click', function () {
+                this.textContent = 'Requested!';
+                this.style.backgroundColor = '#9e9e9e';
+                this.disabled = true;
+                alert('Request sent! The donor has been notified.');
+            });
+        });
+
+        // Receiver Impact Chart
+        const ctx = document.getElementById('receiverImpactChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+                datasets: [{
+                    label: 'Savings ($)',
+                    data: [150, 120, 200, 180, 250],
+                    backgroundColor: '#2E7D32',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'USD ($)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Receiver Food Type Chart
+        const ctx2 = document.getElementById('receiverFoodTypeChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Vegetables', 'Prepared Meals', 'Bakery', 'Dairy'],
+                datasets: [{
+                    data: [35, 30, 20, 15],
+                    backgroundColor: [
+                        '#66BB6A', // Green
+                        '#FFA726', // Orange
+                        '#8D6E63', // Brown
+                        '#42A5F5'  // Blue
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+    </script>
+</body>
+
+</html>

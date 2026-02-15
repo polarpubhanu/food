@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Impact - Food Rescue Network</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: -webkit-linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-heart"></i>
+                Food Rescue Network
+            </a>
+            <button class="mobile-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="how-it-works.html" class="nav-link">How It Works</a>
+                <a href="impact.html" class="nav-link active">Impact</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="donate.html" class="btn btn-primary">Donate Food</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h1>Making a Tangible Difference</h1>
+                <p class="lead">Transparency is key to our mission. Here is the real-time impact we are making together.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" style="background-color: var(--color-bg-light);">
+            <div class="container">
+                <div class="grid grid-2">
+                    <div class="stat-card">
+                        <div class="stat-number">52,430</div>
+                        <div class="stat-label">Meals Served</div>
+                        <p style="margin-top: 1rem; font-size: 0.9rem;">Equivalent to feeding a stadium full of people.
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12,500kg</div>
+                        <div class="stat-label">Food Rescued</div>
+                        <p style="margin-top: 1rem; font-size: 0.9rem;">Preventing tonnes of CO2 emissions from
+                            landfill.</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">540+</div>
+                        <div class="stat-label">Active Volunteers</div>
+                        <p style="margin-top: 1rem; font-size: 0.9rem;">The backbone of our operation.</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">85</div>
+                        <div class="stat-label">Partner NGOs</div>
+                        <p style="margin-top: 1rem; font-size: 0.9rem;">Verified shelters and community kitchens.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h2>Visualizing Our Impact</h2>
+                    <p>Understanding the "What", "Which", and "How" of our rescue operations.</p>
+                </div>
+
+                <div class="grid grid-2" style="margin-bottom: 3rem;">
+                    <div class="card">
+                        <h3 style="text-align: center; margin-bottom: 1rem;">What We Rescue</h3>
+                        <div style="height: 300px; position: relative;">
+                            <canvas id="foodTypeChart"></canvas>
+                        </div>
+                        <p
+                            style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--color-text-light);">
+                            Breakdown by Food Category</p>
+                    </div>
+                    <div class="card">
+                        <h3 style="text-align: center; margin-bottom: 1rem;">Where It Comes From</h3>
+                        <div style="height: 300px; position: relative;">
+                            <canvas id="donorSourceChart"></canvas>
+                        </div>
+                        <p
+                            style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--color-text-light);">
+                            Donations by Source Type</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="text-align: center; margin-bottom: 1rem;">How We Are Growing</h3>
+                    <div style="height: 400px;">
+                        <canvas id="monthlyTrendChart"></canvas>
+                    </div>
+                    <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--color-text-light);">
+                        Monthly Food Rescue Trends (kg)</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-2" style="align-items: center;">
+                    <div>
+                        <h2>Environmental Impact</h2>
+                        <p>Food waste is a major contributor to climate change. When food rots in landfills, it releases
+                            methane, a potent greenhouse gas.</p>
+                        <p>By rescuing food, we are not just feeding people; we are protecting our planet.</p>
+
+                        <div style="margin-top: 2rem;">
+                            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <i class="fas fa-tree fa-2x" style="color: var(--color-primary); width: 50px;"></i>
+                                <span>Saved <strong>25,000kg</strong> of CO2 emissions</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <i class="fas fa-tint fa-2x" style="color: #2196F3; width: 50px;"></i>
+                                <span>Saved <strong>5 Million Liters</strong> of water footprint</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80"
+                            alt="Environmental impact"
+                            style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="text-align: center; background-color: var(--color-bg-white);">
+            <div class="container">
+                <h2>Join Our Mission</h2>
+                <p style="margin-bottom: 2rem;">Every contribution counts. Whether you donate food, time, or funds, you
+                    are part of the solution.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <a href="volunteer.html" class="btn btn-primary">Become a Volunteer</a>
+                    <a href="donate.html" class="btn btn-secondary">Start Donating</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Food Rescue Network</h4>
+                    <p>Connecting surplus food with communities in need.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="impact.html">Impact</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <ul class="footer-links">
+                        <li><a href="donate.html">Donate Food</a></li>
+                        <li><a href="volunteer.html">Volunteer</a></li>
+                        <li><a href="ngo-request.html">Partner as NGO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Food Rescue Network. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Common Chart Options
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            };
+
+            // 1. Food Type Chart (Doughnut)
+            const foodTypeCtx = document.getElementById('foodTypeChart').getContext('2d');
+            new Chart(foodTypeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cooked Meals', 'Fresh Produce', 'Packaged Goods', 'Bakery'],
+                    datasets: [{
+                        data: [45, 25, 20, 10],
+                        backgroundColor: [
+                            '#2E7D32', // Eco Green
+                            '#FF8A65', // Soft Orange
+                            '#81C784', // Light Green
+                            '#FFD54F'  // Yellow
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: commonOptions
+            });
+
+            // 2. Donor Source Chart (Pie)
+            const donorCtx = document.getElementById('donorSourceChart').getContext('2d');
+            new Chart(donorCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Restaurants', 'Weddings/Events', 'Corporate Cafeterias', 'Supermarkets'],
+                    datasets: [{
+                        data: [40, 30, 20, 10],
+                        backgroundColor: [
+                            '#4CAF50',
+                            '#FF7043',
+                            '#26A69A',
+                            '#FFA726'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: commonOptions
+            });
+
+            // 3. Monthly Trend Chart (Line)
+            const trendCtx = document.getElementById('monthlyTrendChart').getContext('2d');
+            new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Food Rescued (kg)',
+                        data: [1200, 1500, 1100, 1800, 2200, 2500],
+                        borderColor: '#2E7D32',
+                        backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#FF8A65',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    plugins: {
+                        legend: { position: 'top' }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f0f0f0' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

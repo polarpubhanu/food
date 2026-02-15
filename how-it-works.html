@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - Food Rescue Network</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-heart"></i>
+                Food Rescue Network
+            </a>
+            <button class="mobile-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="how-it-works.html" class="nav-link active">How It Works</a>
+                <a href="impact.html" class="nav-link">Impact</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="donate.html" class="btn btn-primary">Donate Food</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" style="text-align: center; padding-bottom: 0;">
+            <div class="container">
+                <h1>How It Works</h1>
+                <p>A simple process with a massive impact.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div style="display: flex; flex-direction: column; gap: 4rem;">
+
+                    <!-- Step 1 -->
+                    <div class="grid grid-2" style="align-items: center;">
+                        <div style="order: 2;">
+                            <div class="icon-box"
+                                style="width: 80px; height: 80px; font-size: 2rem; background-color: var(--color-primary); color: white;">
+                                1</div>
+                            <h2>Donate Food</h2>
+                            <p>Restaurants, hotels, or individuals with surplus food can log in to our platform and post
+                                a donation. They provide details like food type, quantity, and pickup window.</p>
+                            <a href="donate.html" class="btn btn-primary">Start Donating</a>
+                        </div>
+                        <div style="order: 1;">
+                            <img src="https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?auto=format&fit=crop&q=80"
+                                alt="Chef packing food"
+                                style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="grid grid-2" style="align-items: center;">
+                        <div>
+                            <div class="icon-box"
+                                style="width: 80px; height: 80px; font-size: 2rem; background-color: var(--color-secondary); color: white;">
+                                2</div>
+                            <h2>Volunteer Verification & Pickup</h2>
+                            <p>Our registered volunteers receive a notification. They accept the task, verify the food
+                                quality upon arrival, and collect the donation using food-safe containers.</p>
+                            <a href="volunteer.html" class="btn btn-secondary">Join as Volunteer</a>
+                        </div>
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80"
+                                alt="Volunteer picking up food"
+                                style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="grid grid-2" style="align-items: center;">
+                        <div style="order: 2;">
+                            <div class="icon-box"
+                                style="width: 80px; height: 80px; font-size: 2rem; background-color: var(--color-accent); color: white;">
+                                3</div>
+                            <h2>Redistribution</h2>
+                            <p>The food is delivered to the nearest partner NGO, shelter, or community kitchen. Within
+                                hours, the food is served to those who need it most.</p>
+                            <a href="ngo-request.html" class="btn btn-outline">Partner with Us</a>
+                        </div>
+                        <div style="order: 1;">
+                            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80"
+                                alt="Serving food"
+                                style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Food Rescue Network</h4>
+                    <p>Connecting surplus food with communities in need.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="impact.html">Impact</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <ul class="footer-links">
+                        <li><a href="donate.html">Donate Food</a></li>
+                        <li><a href="volunteer.html">Volunteer</a></li>
+                        <li><a href="ngo-request.html">Partner as NGO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Food Rescue Network. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
